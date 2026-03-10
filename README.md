@@ -1,32 +1,90 @@
-# `Turborepo` Vite starter
+# SaaS CRM
 
-This is a community-maintained example. If you experience a problem, please submit a pull request with a fix. GitHub Issues will be closed.
+A multi-tenant CRM application built with React, Express, and Prisma.
 
-## Using this example
+## Tech Stack
 
-Run the following command:
+- **Frontend**: React 19, TanStack Router, TanStack Query, Tailwind CSS v4
+- **Backend**: Express 5, Prisma (PostgreSQL via Neon)
+- **Package Manager**: Bun
+- **Monorepo**: Turborepo
 
-```sh
-npx create-turbo@latest -e with-vite-react
+## Project Structure
+
+```
+apps/
+├── api/                  # Express API server (port 3000)
+├── tenant-unified-app/   # Main tenant CRM app (port 3001)
+└── admin-control-plane/  # Admin control panel (port 3000)
+
+packages/
+├── ui/                   # Shared UI components
+├── styling/              # Tailwind theme & CSS variables
+├── db-config/            # Prisma client & configuration
+├── eslint-config/        # ESLint configuration
+└── typescript-config/    # TypeScript configuration
 ```
 
-## What's inside?
+## Getting Started
 
-This Turborepo includes the following packages and apps:
+### Prerequisites
 
-### Apps and Packages
+- Bun installed
 
-- `web`: react [vite](https://vitejs.dev) ts app
-- `@repo/ui`: a stub component library shared by `web` application
-- `@repo/eslint-config`: shared `eslint` configurations
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+### Installation
 
-Each package and app is 100% [TypeScript](https://www.typescriptlang.org/).
+```bash
+bun install
+```
 
-### Utilities
+### Development
 
-This Turborepo has some additional tools already setup for you:
+```bash
+# Run all apps in development mode
+bun run dev
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+# Run individual apps
+cd apps/api && bun run dev          # API server (port 3000)
+cd apps/tenant-unified-app && bun run dev  # Tenant app (port 3001)
+cd apps/admin-control-plane && bun run dev # Admin app (port 3000)
+```
+
+### Build
+
+```bash
+# Build all packages/apps
+bun run build
+```
+
+### Linting & Formatting
+
+```bash
+bun run lint      # Lint all packages/apps
+bun run format    # Format all code
+```
+
+## Features
+
+### Tenant App (tenant-unified-app)
+
+- Lead management
+- Deal tracking
+- Team management
+- Pipeline visualization
+- Billing
+
+### Admin Control Plane (admin-control-plane)
+
+- Multi-tenant management
+- Tenant settings
+- Infrastructure overview
+
+### API
+
+- RESTful endpoints for leads and deals
+- Role-based access control (ADMIN/EMPLOYEE)
+- Multi-tenant data isolation
+
+## Environment Variables
+
+Create `.env` files in each app directory as needed. The API uses `PORT` (default 3000).
