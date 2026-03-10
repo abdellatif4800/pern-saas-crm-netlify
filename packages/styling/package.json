@@ -1,0 +1,11 @@
+{
+  "name": "@repo/styling",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./theme.css": "./theme.css",
+    "./globals.css": "./globals.css",
+    "./config": "./index.js"
+  },
+  "license": "MIT"
+}

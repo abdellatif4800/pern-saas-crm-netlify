@@ -1,0 +1,25 @@
+{
+  "name": "@repo/db-config",
+  "version": "0.0.0",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint \"**/*.ts\""
+  },
+  "dependencies": {
+    "@prisma/adapter-neon": "^7.4.2",
+    "@prisma/client": "^7.4.2",
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.4.0",
+    "eslint": "^8.57.0",
+    "prisma": "^7.4.2",
+    "typescript": "5.5.4"
+  }
+}
