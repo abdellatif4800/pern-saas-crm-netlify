@@ -6,7 +6,7 @@ A multi-tenant CRM application built with React, Express, and Prisma.
 
 - **Frontend**: React 19, TanStack Router, TanStack Query, Tailwind CSS v4
 - **Backend**: Express 5, Prisma (PostgreSQL via Neon)
-- **Package Manager**: Bun
+- **Package Manager**: pnpm
 - **Monorepo**: Turborepo
 
 ## Project Structure
@@ -29,38 +29,38 @@ packages/
 
 ### Prerequisites
 
-- Bun installed
+- pnpm installed
 
 ### Installation
 
 ```bash
-bun install
+pnpm install
 ```
 
 ### Development
 
 ```bash
 # Run all apps in development mode
-bun run dev
+pnpm run dev
 
 # Run individual apps
-cd apps/api && bun run dev          # API server (port 3000)
-cd apps/tenant-unified-app && bun run dev  # Tenant app (port 3001)
-cd apps/admin-control-plane && bun run dev # Admin app (port 3000)
+cd apps/api && pnpm run dev          # API server (port 3000)
+cd apps/tenant-unified-app && pnpm run dev  # Tenant app (port 3001)
+cd apps/admin-control-plane && pnpm run dev # Admin app (port 3000)
 ```
 
 ### Build
 
 ```bash
 # Build all packages/apps
-bun run build
+pnpm run build
 ```
 
 ### Linting & Formatting
 
 ```bash
-bun run lint      # Lint all packages/apps
-bun run format    # Format all code
+pnpm run lint      # Lint all packages/apps
+pnpm run format    # Format all code
 ```
 
 ## Features

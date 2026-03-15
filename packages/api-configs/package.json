@@ -1,0 +1,33 @@
+{
+  "name": "@repo/api-configs",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint \"**/*.ts\"",
+    "db-migrate": "prisma migrate",
+    "db-generate": "prisma generate",
+    "betterauth-generate": "npx @better-auth/cli@latest generate --config ./betterAuth/auth.ts --output ./prisma/schema/users.prisma"
+  },
+  "dependencies": {
+    "@better-auth/prisma-adapter": "^1.5.4",
+    "@prisma/adapter-neon": "^7.4.2",
+    "@prisma/adapter-pg": "^7.5.0",
+    "@prisma/client": "^7.4.2",
+    "better-auth": "^1.5.4",
+    "dotenv": "^17.3.1",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.4.0",
+    "eslint": "^8.57.0",
+    "prisma": "^7.5.0",
+    "typescript": "5.5.4"
+  }
+}

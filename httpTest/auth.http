@@ -1,0 +1,36 @@
+### 
+
+# @name login
+
+POST http://localhost:8000/api/auth/sign-up/email HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "admin101@doe.com",
+  "name": "doo",
+  "password": "passworda",
+  "role": "ADMIN"
+}
+
+
+### 
+
+# @name login
+
+POST http://localhost:8000/api/auth/sign-in/email HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "john232@doe.com",
+  "password": "passworda"
+}
+
+
+### 
+
+# Now we use the token from the response above
+
+@authToken = {{login.response.body.token}}
+
+GET http://localhost:8000/api/me HTTP/1.1
+Authorization: Bearer {{authToken}}

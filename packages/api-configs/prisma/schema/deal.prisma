@@ -1,0 +1,21 @@
+enum DealStage {
+  DISCOVERY
+  PROPOSAL
+  NEGOTIATION
+  CLOSED_WON
+  CLOSED_LOST
+}
+
+model Deal {
+  id    String    @id @default(cuid())
+  title String // e.g., "Website Redesign Q3"
+  value Float
+  stage DealStage @default(DISCOVERY) // Using the Enum here
+
+  contactId String
+  contact   Contact @relation(fields: [contactId], references: [id])
+
+  assignedToId String
+  assignedTo   User     @relation("AssignedDeals", fields: [assignedToId], references: [id])
+  createdAt    DateTime @default(now())
+}

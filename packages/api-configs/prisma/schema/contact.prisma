@@ -1,0 +1,22 @@
+enum ContactStatus {
+  LEAD
+  QUALIFIED
+  CUSTOMER
+  CHURNED
+}
+
+model Contact {
+  id     String        @id @default(cuid())
+  name   String
+  phone  String?
+  email  String
+  source String
+  status ContactStatus @default(LEAD)
+  score  Int           @default(0)
+
+  deals Deal[] // A contact can have multiple deals over time
+
+  assignedToId String
+  assignedTo   User     @relation("AssignedContacts", fields: [assignedToId], references: [id])
+  createdAt    DateTime @default(now())
+}

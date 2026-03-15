@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@source ".";
+@import "@repo/styling/theme.css";
+@import "@repo/styling/globals.css";
