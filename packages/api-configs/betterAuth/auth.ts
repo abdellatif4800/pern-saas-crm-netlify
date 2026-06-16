@@ -3,14 +3,15 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "../prisma/prismaClient";
-
+import { dash } from "@better-auth/infra";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
+  plugins: [dash()],
   emailAndPassword: {
-    enabled: true,
+    enabled: true
   },
   // ADD THIS SECTION:
   trustedOrigins: ["http://localhost:5173"],
@@ -21,7 +22,7 @@ export const auth = betterAuth({
       role: {
         type: "string",
         required: false,
-        defaultValue: "USER",
+        defaultValue: "EMPLOYEE",
         input: true
       },
     },
@@ -34,5 +35,7 @@ export const auth = betterAuth({
       secure: false, // false for http localhost
       httpOnly: true,
     }
-  }
+  },
 });
+
+

@@ -16,14 +16,14 @@ export class EmployeesService {
   async getEmployeeById(id: string): Promise<UserModel | null> {
     return prisma.user.findUnique({
       where: { id },
-      include: { leads: true, deals: true },
+      include: { contacts: true, deals: true },
     });
   }
 
   async createEmployee(data: UserCreateInput): Promise<UserModel> {
     return prisma.user.create({
       data,
-      include: { leads: true, deals: true },
+      include: { contacts: true, deals: true },
     });
   }
 
@@ -31,7 +31,7 @@ export class EmployeesService {
     return prisma.user.update({
       where: { id },
       data,
-      include: { leads: true, deals: true },
+      include: { contacts: true, deals: true },
     });
   }
 

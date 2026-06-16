@@ -1,260 +1,148 @@
-# Agent Guidelines for PERN SaaS CRM
+# AGENTS.md
 
-This document provides guidelines for agentic coding agents working on this repository.
+## Commands
 
-## Project Structure
+### Package Manager
 
-```
-pern-saas-crm/
-├── apps/
-│   ├── crm-api/          # Express API server
-│   └── crm-web/          # React Router v7 web app
-├── packages/
-│   ├── api-configs/      # Shared API config (Prisma, better-auth)
-│   ├── api-features/     # Shared API features
-│   ├── common/           # Shared types and utilities
-│   ├── eslint-config/    # ESLint configuration
-│   ├── styling/          # CSS/Tailwind utilities
-│   ├── typescript-config/# TypeScript configuration
-│   └── ui/               # Shared UI components
-├── package.json          # Root workspace config (pnpm)
-└── turbo.json            # Turborepo config
-```
+Always use `pnpm` (v9.15.4+). Never use npm or yarn.
 
-## Build Commands
-
-### Root Commands (via Turbo)
+### Root Commands
 
 ```bash
-# Build all packages and apps
-pnpm build
-
-# Run all apps in development mode
-pnpm dev
-
-# Lint all packages
-pnpm lint
-
-# Format all files with Prettier
-pnpm format
+pnpm install          # Install all dependencies
+pnpm dev              # Start all apps in dev mode (Turborepo)
+pnpm build            # Build all apps
+pnpm lint             # Lint all packages
+pnpm format           # Format with Prettier
 ```
 
-### API (crm-api)
+### App-Specific Commands
 
 ```bash
-cd apps/crm-api
-pnpm dev         # Start dev server with tsx watch
+# Frontend (apps/crm-web)
+pnpm --filter @app/crm-web dev          # Start frontend dev server
+pnpm --filter @app/crm-web build        # Build frontend
+pnpm --filter @app/crm-web typecheck    # Run TypeScript check
+
+# Backend (apps/crm-api)
+pnpm --filter @app/crm-api dev          # Start API with hot reload (tsx watch)
+
+# Database (packages/api-configs)
+pnpm --filter @repo/api-configs db-migrate-dev   # Run Prisma migrations
+pnpm --filter @repo/api-configs db-generate      # Generate Prisma client
 ```
 
-### Web (crm-web)
+### Testing
 
-```bash
-cd apps/crm-web
-pnpm dev         # Start React Router dev server
-pnpm build       # Production build
-pnpm start       # Run production server
-pnpm typecheck   # Run TypeScript type checking
-```
+No automated test framework is configured. Use `httpTest/` directory with REST Client `.http` files for manual API testing.
 
-### Single Test Commands
+## Code Style
 
-**Note: No test framework is currently configured.** To add tests:
+### Imports
 
-```bash
-# Install Vitest (recommended for this stack)
-pnpm add -D vitest @testing-library/react @testing-library/jest-dom jsdom
+- ES modules only: `import { X } from "..."`
+- Use `import type { ... }` for type-only imports (verbatimModuleSyntax is true in crm-web)
+- Workspace packages: `@repo/*` aliases (e.g., `@repo/api-configs`, `@repo/api-features`)
+- Frontend app imports: `~/*` alias for `./app/*` (e.g., `~/store/useContactsStore`)
+- Group imports: third-party → workspace → relative, each group separated by blank line
 
-# Run single test file
-pnpm vitest run src/components/__tests__/Button.test.tsx
+### Formatting
 
-# Run tests in watch mode
-pnpm vitest
-
-# Run single test
-pnpm vitest run --reporter=verbose src/utils/helpers.test.ts
-```
-
-## Code Style Guidelines
+- 2-space indentation
+- Double quotes for strings
+- Semicolons: be consistent within each file; prefer using them
+- Trailing commas in multi-line structures
+- Run `pnpm format` before committing
 
 ### TypeScript
 
-- **Strict mode is enabled** - do not disable strict checks
-- Use explicit return types for exported functions
-- Use `unknown` instead of `any`, prefer type guards
-- Use `import type { }` for type-only imports (verbatimModuleSyntax)
-
-```typescript
-// Good
-import type { Request, Response } from "express";
-import { type User, type Lead } from "@repo/common";
-
-// Avoid
-import { Request, Response } from "express";
-import { User } from "@repo/common";
-```
+- `strict: true` across all packages
+- `strictNullChecks: true` everywhere
+- `noUnusedLocals` and `noUnusedParameters` enforced in crm-web
+- Use explicit interfaces for component props, Zustand stores, and class definitions
+- Re-export Prisma types from `@repo/api-configs` rather than importing from `@prisma/client` directly
+- React Router v7 typed routes: `import type { Route } from "./+types/<route>"`
 
 ### Naming Conventions
 
-- **Components**: PascalCase (e.g., `LeadsList`, `UserAvatar`)
-- **Files**: kebab-case for non-components (e.g., `auth-helper.ts`), PascalCase for components (e.g., `Button.tsx`)
-- **Functions**: camelCase (e.g., `formatDate`, `getUserById`)
-- **Interfaces/Types**: PascalCase with descriptive names (e.g., `CreateLeadInput`)
-- **Constants**: UPPER_SNAKE_CASE for compile-time constants, camelCase for objects
-
-### React/React Router Patterns
-
-- Use React Router v7 conventions with `+types/filename` for type generation
-- Use functional components with TypeScript generics when needed
-- Use named exports for route components
-- Prefer composition over inheritance
-
-```typescript
-// Route component pattern
-export default function LeadsList() {
-  const { leadId } = useParams();
-  const loaderData = useLoaderData<typeof loader>();
-  // ...
-}
-
-// Action for mutations
-export async function action({ request }: ActionFunctionArgs) {
-  const formData = await request.formData();
-  // ...
-}
-```
-
-### Imports Organization
-
-Order imports as:
-
-1. Node built-ins (path, fs, etc.)
-2. External packages (express, react-router, etc.)
-3. Workspace packages (@repo/\*)
-4. Relative imports (./, ../)
-5. Type imports (import type {})
-
-```typescript
-// Node
-import path from "path";
-
-// External
-import express, { type Request, type Response } from "express";
-import { useLoaderData } from "react-router";
-
-// Workspace
-import { auth } from "@repo/api-configs";
-import type { Lead, CreateLeadInput } from "@repo/common";
-
-// Relative
-import { LeadForm } from "./components/LeadForm";
-import styles from "./leads.module.css";
-```
+- **Components**: PascalCase (`ContactModal`, `DealStage`)
+- **Files - React routes**: camelCase (`contacts.tsx`, `mainLayout.tsx`)
+- **Files - Backend**: kebab-case with domain prefix (`contacts.controller.ts`, `contacts.services.ts`)
+- **Files - Zustand stores**: camelCase with `use` prefix (`useContactsStore.ts`)
+- **Variables/Functions**: camelCase
+- **Classes**: PascalCase (`ContactsController`, `ContactsService`)
+- **Interfaces/Types**: PascalCase
 
 ### Error Handling
 
-- Use try/catch with async/await, return appropriate HTTP errors
-- Use descriptive error messages
-- Log errors appropriately (console.log for dev, proper logger in production)
+- **Backend**: Every controller method must have try/catch. Log with `console.error`. Return `res.status(500).json({ error: "..." })` on failure. Check for null after service calls and return 404.
+- **Frontend**: Use React Router `ErrorBoundary` in `root.tsx`. Throw `Error` for unknown cases in switch statements.
+- No centralized error middleware yet.
 
-```typescript
-// API route error handling
-app.get("/api/leads", async (req, res) => {
-  try {
-    const leads = await prisma.lead.findMany();
-    return res.json(leads);
-  } catch (error) {
-    console.error("Failed to fetch leads:", error);
-    return res.status(500).json({ error: "Failed to fetch leads" });
-  }
-});
-```
+## Architecture
 
-### CSS/Styling
+### Monorepo Structure (Turborepo)
 
-- Use Tailwind CSS v4 with CSS custom properties
-- Use theme variables from `@repo/styling` package
-- Avoid inline styles; use utility classes
-- Use semantic class names for complex components
+- `apps/crm-web/` — React Router v7 + Vite frontend
+- `apps/crm-api/` — Express.js backend
+- `packages/api-configs/` — Prisma, Better Auth, Twilio configs
+- `packages/api-features/` — Controllers and Services (business logic)
+- `packages/common/` — Shared TypeScript types
+- `packages/ui/` — Shared React components
+- `packages/eslint-config/` — Shared ESLint config
+- `packages/typescript-config/` — Shared TS configs
+- `packages/styling/` — Shared CSS (Tailwind theme)
 
-```typescript
-// Using theme variables
-<div className="bg-[var(--lagoon)] text-[var(--sea-ink)]">
-  <button className="hover:bg-[var(--lagoon-deep)]">Click</button>
-</div>
-```
+### Backend Patterns
 
-### Database/Prisma
+- Controller/Service architecture with constructor injection
+- Each domain (contacts, deals, employees) has its own controller and service class
+- Express v5 with Router-based route organization
+- Prisma ORM with PostgreSQL, Better Auth for authentication
 
-- Use Prisma generated types from `@repo/api-configs`
-- Follow Prisma naming conventions (CamelCase for models, snake_case for fields)
-- Use transactions for multi-table operations
+### Frontend Patterns
 
-### Authentication
+- React Router v7 with file-system routing (`routes.ts`)
+- SSR enabled
+- Data loading via `loader` functions with `useLoaderData`
+- Mutations via `action` functions with `useFetcher`
+- Zustand for state management
+- Tailwind CSS v4 with CSS custom properties for theming
+- `@dnd-kit/react` for drag-and-drop, `lucide-react` for icons
 
-- Use better-auth from `@repo/api-configs`
-- Use `fromNodeHeaders` and `toNodeHandler` for Express integration
+### Styling
 
-### ESLint & Prettier
+- Tailwind CSS v4 with `@import "tailwindcss"` syntax
+- Dark/light themes via `data-theme` attribute and CSS custom properties
+- Custom utility classes defined in `packages/styling/globals.css`
+- Fonts: Fraunces (display), Manrope (body)
 
-- ESLint extends `@repo/eslint-config`
-- Run `pnpm lint` before committing
-- Run `pnpm format` to auto-format code
-- Prettier is configured to format `.ts`, `.tsx`, `.md` files
-
-### General Best Practices
-
-- Use descriptive variable and function names
-- Keep functions small and focused (single responsibility)
-- Comment complex business logic, not implementation
-- Use early returns to reduce nesting
-- Avoid null/undefined: use optional chaining and nullish coalescing
-
-```typescript
-// Good
-const userName = user?.profile?.name ?? "Anonymous";
-const lead = leads.find((l) => l.id === leadId);
-if (!lead) return notFound();
-
-// Avoid
-if (user && user.profile && user.profile.name) {
-  // ...
-}
-```
-
-## Common Patterns
-
-### Workspace Package Usage
-
-Reference packages with `workspace:*` protocol:
-
-```json
-"@repo/api-configs": "workspace:*",
-"@repo/common": "workspace:*"
-```
+## Environment & Config
 
 ### Environment Variables
 
-- Use `.env` files for local development
-- Never commit secrets to repository
-- Use `dotenv/config` in API server entry point
+- `DATABASE_URL` — PostgreSQL connection string
+- `VITE_API_URL` — Frontend API base URL
+- `PORT` — Backend server port (default: 8000)
+- `TWILIO_*` — Twilio credentials for voice integration
 
-### API Routes Structure
+### Auth Flow
 
-```typescript
-// Express route pattern
-app.get("/api/resource", async (req, res) => {
-  // auth check
-  // validation
-  // business logic
-  // response
-});
-```
+- Better Auth at `http://localhost:8000` (API)
+- Cookie-based sessions (`better-auth` prefix, sameSite: `lax`)
+- Frontend passes cookies via `fetch` calls in loader/action functions
+- Auth middleware checks `/api/me` endpoint for session validation
 
-## Key Dependencies
+### Database
 
-- **Runtime**: Node.js, Express, React 19, React Router v7
-- **Database**: Prisma with PostgreSQL
-- **Auth**: better-auth
-- **Styling**: Tailwind CSS v4, CSS custom properties
-- **Icons**: lucide-react
-- **Build**: Turbo, Vite, tsx
+- PostgreSQL with Prisma ORM v7
+- Split schema files in `packages/api-configs/prisma/schema/`
+- Generated client output: `prisma/generated/prisma`
+- Query logging enabled for all levels
+
+## Key Notes
+
+- No `.cursor/rules/`, `.cursorrules`, or `.github/copilot-instructions.md` exist
+- `GEMINI.md` in root contains additional architectural details
+- Manual API tests live in `httpTest/` using REST Client `.http` format
+- Docker config exists only for `apps/crm-web/`

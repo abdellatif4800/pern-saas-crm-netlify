@@ -14,7 +14,9 @@ model Contact {
   status ContactStatus @default(LEAD)
   score  Int           @default(0)
 
-  deals Deal[] // A contact can have multiple deals over time
+  deals      Deal[]
+  callLogs   CallLog[]
+  messageLogs MessageLog[]
 
   assignedToId String
   assignedTo   User     @relation("AssignedContacts", fields: [assignedToId], references: [id])

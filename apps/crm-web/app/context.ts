@@ -8,7 +8,7 @@ export interface User {
   image: string | null; // null if they haven't uploaded an avatar
   createdAt: string; // Using string because fetch() / res.json() keeps dates as ISO strings
   updatedAt: string;
-  role: 'ADMIN' | 'USER'; // A union type is much safer than a generic 'string'
+  role: 'ADMIN' | 'EMOLOYEE';
 }
 
 export interface UserContextType {

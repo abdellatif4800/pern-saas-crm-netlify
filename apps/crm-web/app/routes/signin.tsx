@@ -1,11 +1,12 @@
+//signin.tsx
+
 import { Form, redirect } from "react-router"
 import { useEffect, useState } from "react"
 import type { Route } from "./+types/signin";
 
-
 export async function clientAction({
   request,
-}: Route.ClientActionArgs) {
+}: Route.ActionArgs) {
   const formData = await request.formData();
 
   const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/sign-in/email`, {
@@ -26,7 +27,6 @@ export async function clientAction({
   if (!response.ok) {
     return { error: data.message ?? 'Invalid credentials' }
   }
-
   return redirect('/')
 }
 

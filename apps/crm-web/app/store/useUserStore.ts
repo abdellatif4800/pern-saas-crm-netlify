@@ -1,15 +1,16 @@
 // ~/store/useUserStore.ts
-import { create } from 'zustand'
+import { create } from "zustand";
 
 export interface User {
   id: string;
   name: string;
   email: string;
+  phone?: string;
   emailVerified: boolean;
   image: string | null;
   createdAt: string;
   updatedAt: string;
-  role: 'ADMIN' | 'EMPLOYEE';
+  role: "ADMIN" | "EMPLOYEE";
 }
 
 interface UserStore {
@@ -24,4 +25,4 @@ export const useUserStore = create<UserStore>((set) => ({
   userData: null,
   setUser: (userData) => set({ isAuth: true, userData }),
   clearUser: () => set({ isAuth: false, userData: null }),
-}))
+}));

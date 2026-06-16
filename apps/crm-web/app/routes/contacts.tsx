@@ -5,11 +5,15 @@ import {
   MoreHorizontal,
   UserPlus,
   ChevronDown,
+  Phone,
+  MessageSquare,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLoaderData } from "react-router";
 import ContactModal from "~/components/ContactModal";
 import CreateDealModal from "~/components/CreateDealModal";
+import SoftphoneBar from "~/components/SoftphoneBar";
+import SmsModal from "~/components/SmsModal";
 import { useContactsStore } from "~/store/useContactsStore";
 import { useCreateDealStore } from "~/store/useCreateDealStore";
 import { useUserStore } from "~/store/useUserStore";
@@ -93,6 +97,20 @@ export default function ContactsList() {
   const userRole = userData?.role || "EMPLOYEE";
   const { contacts, employees } = useLoaderData<typeof loader>();
 
+  const [activeCall, setActiveCall] = useState<{
+    contactName: string;
+    phone: string;
+    callSid: string;
+  } | null>(null);
+
+  const [smsModal, setSmsModal] = useState<{
+    open: boolean;
+    phone: string;
+    name: string;
+  }>({ open: false, phone: "", name: "" });
+
+  const [sendingSms, setSendingSms] = useState(false);
+
   const handleReassign = (contactId: string, newUserId: string) => {
     fetcher.submit(
       { intent: "reassign", contactId, assignedToId: newUserId || null },
@@ -100,8 +118,63 @@ export default function ContactsList() {
     );
   };
 
-  const handleConvertToDeal = (contactId: string, contactName: string, assignedToId: string) => {
+  const handleConvertToDeal = (
+    contactId: string,
+    contactName: string,
+    assignedToId: string,
+  ) => {
     setCreateDealModalOpen(true, contactId, contactName, assignedToId);
+  };
+
+  const handleCall = async (contactPhone: string, contactName: string) => {
+    if (!userData?.id) return;
+    const agentPhone = userData.phone ?? "";
+    if (!agentPhone) {
+      alert("Please set your phone number in profile settings");
+      return;
+    }
+
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/voice/call`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to: contactPhone,
+        agentPhone,
+        agentId: userData.id,
+      }),
+    });
+
+    const data = await res.json();
+    if (data.callSid) {
+      setActiveCall({
+        contactName,
+        phone: contactPhone,
+        callSid: data.callSid,
+      });
+    }
+  };
+
+  const handleHangUp = () => {
+    setActiveCall(null);
+  };
+
+  const handleOpenSms = (phone: string, name: string) => {
+    setSmsModal({ open: true, phone, name });
+  };
+
+  const handleSendSms = async (body: string) => {
+    if (!userData?.id) return;
+    setSendingSms(true);
+    await fetch(`${import.meta.env.VITE_API_URL}/sms/send`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to: smsModal.phone,
+        body,
+        agentId: userData.id,
+      }),
+    });
+    setSendingSms(false);
   };
 
   return (
@@ -256,11 +329,38 @@ export default function ContactsList() {
                     </td>
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-3">
+                        {contact.phone && (
+                          <>
+                            <button
+                              onClick={() =>
+                                handleCall(contact.phone!, contact.name)
+                              }
+                              className="text-emerald-600 hover:text-emerald-700 font-bold text-xs"
+                              title="Call contact"
+                            >
+                              <Phone size={14} />
+                            </button>
+                            <button
+                              onClick={() =>
+                                handleOpenSms(contact.phone!, contact.name)
+                              }
+                              className="text-blue-600 hover:text-blue-700 font-bold text-xs"
+                              title="Send SMS"
+                            >
+                              <MessageSquare size={14} />
+                            </button>
+                          </>
+                        )}
                         <button
                           onClick={() =>
-                            handleConvertToDeal(contact.id, contact.name, contact.assignedTo.id)
+                            handleConvertToDeal(
+                              contact.id,
+                              contact.name,
+                              contact.assignedTo.id,
+                            )
                           }
-                          className="text-[var(--lagoon-deep)] hover:text-[var(--lagoon)] font-bold text-xs underline decoration-2 underline-offset-4"
+                          className={`text-[var(--lagoon-deep)] hover:text-[var(--lagoon)] font-bold text-xs underline decoration-2 underline-offset-4 ${contact.status !== "LEADS" ? "opacity-30" : "opacity-100"}`}
+                          disabled={contact.status !== "LEADS"}
                         >
                           Move to Deal
                         </button>
@@ -273,6 +373,16 @@ export default function ContactsList() {
           </table>
         </div>
       </section>
+
+      <SoftphoneBar activeCall={activeCall} onHangUp={handleHangUp} />
+      <SmsModal
+        open={smsModal.open}
+        onClose={() => setSmsModal((s) => ({ ...s, open: false }))}
+        contactPhone={smsModal.phone}
+        contactName={smsModal.name}
+        onSend={handleSendSms}
+        sending={sendingSms}
+      />
     </div>
   );
 }

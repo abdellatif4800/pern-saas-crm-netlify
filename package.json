@@ -14,7 +14,8 @@
     "eslint-config-prettier": "^9.1.0",
     "prettier": "^3.2.5",
     "tsx": "^4.21.0",
-    "turbo": "^2.8.15"
+    "turbo": "^2.8.15",
+    "typescript": "^6.0.2"
   },
   "name": "saas-crm",
   "packageManager": "pnpm@9.15.4",

@@ -8,6 +8,7 @@ model User {
   email         String    @unique
   name          String?
   role          UserRole  @default(EMPLOYEE)
+  status        String    @default("active")
   contacts      Contact[] @relation("AssignedContacts")
   deals         Deal[]    @relation("AssignedDeals")
   createdAt     DateTime  @default(now())
@@ -16,6 +17,8 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  callLogs      CallLog[]    @relation("AgentCallLogs")
+  smsLogs       MessageLog[] @relation("AgentSmsLogs")
 
   @@map("user")
 }

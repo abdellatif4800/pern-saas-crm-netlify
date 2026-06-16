@@ -1,0 +1,21 @@
+model MessageLog {
+  id         String   @id @default(cuid())
+  from       String
+  to         String
+  agentId    String
+  contactId  String?
+  body       String
+  direction  String
+  status     String   @default("queued")
+  messageSid String   @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  agent   User     @relation("AgentSmsLogs", fields: [agentId], references: [id])
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  @@index([agentId])
+  @@index([contactId])
+  @@index([messageSid])
+  @@index([createdAt])
+}

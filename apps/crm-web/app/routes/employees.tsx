@@ -2,11 +2,12 @@ import { UserPlus, Shield, MoreVertical } from "lucide-react";
 import CreateEmployeeModal from "~/components/CreateEmployeeModal";
 import { useEmployeeStore } from "~/store/useEmployeeStore";
 import type { Route } from "./+types/employees";
+import { useLoaderData } from "react-router";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const cookieHeader = request.headers.get("cookie");
 
-  const res = await fetch("http://localhost:8000/api/employees", {
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/employees`, {
     headers: {
       cookie: cookieHeader ?? "",
     },
@@ -18,7 +19,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export default function Employees() {
   const setModalOpen = useEmployeeStore((state) => state.setModalOpen);
-  const { employees } = Route.useLoaderData();
+  const { employees } = useLoaderData();
 
   return (
     <>
@@ -103,18 +104,16 @@ export default function Employees() {
                       </td>
                       <td className="px-6 py-5">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
-                            employee.emailVerified
-                              ? "bg-emerald-500/20 text-emerald-400"
-                              : "bg-slate-500/20 text-slate-400"
-                          }`}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${employee.emailVerified
+                            ? "bg-emerald-500/20 text-emerald-400"
+                            : "bg-slate-500/20 text-slate-400"
+                            }`}
                         >
                           <span
-                            className={`h-1.5 w-1.5 rounded-full ${
-                              employee.emailVerified
-                                ? "bg-emerald-500"
-                                : "bg-slate-500"
-                            }`}
+                            className={`h-1.5 w-1.5 rounded-full ${employee.emailVerified
+                              ? "bg-emerald-500"
+                              : "bg-slate-500"
+                              }`}
                           />
                           {employee.emailVerified ? "Active" : "Inactive"}
                         </span>

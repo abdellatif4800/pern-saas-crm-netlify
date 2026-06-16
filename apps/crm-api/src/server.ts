@@ -5,6 +5,7 @@ import cors from "cors";
 import contactsRoutes from "./routes/contacts.routes";
 import dealsRoutes from "./routes/deals.routes";
 import employeesRoutes from "./routes/employees.routes";
+import voiceRoutes from "./routes/twilio.voice.routes";
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.get("/api/me", async (req, res) => {
 
   return res.json(session);
 });
+
 //----------------------------------------------------
 
 app.use(express.json());
@@ -33,6 +35,7 @@ app.use(express.json());
 app.use("/api", contactsRoutes);
 app.use("/api", dealsRoutes);
 app.use("/api", employeesRoutes);
+app.use("/api/voice", voiceRoutes);
 
 const PORT = process.env.PORT || 8000;
 

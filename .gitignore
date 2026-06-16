@@ -9,3 +9,13 @@ dist-ssr
 .cache
 server/dist
 public/dist
+/packages/api-configs/vonage/private.key
+Screenshot_26-Mar_11-20-10_6795.png
+Screen Shot 2026-03-26 at 11.56.01.png
+Screen Shot 2026-03-26 at 11.56.28.png
+Screen Shot 2026-03-26 at 11.57.43.png
+Screen Shot 2026-03-26 at 12.56.49.png
+Screen Shot 2026-03-26 at 12.57.18.png
+Screen Shot 2026-03-26 at 12.57.28.png
+
+.npmrc

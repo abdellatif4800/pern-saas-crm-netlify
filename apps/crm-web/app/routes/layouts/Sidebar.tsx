@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { useState, useRef, useEffect } from "react";
 import {
   Activity,
@@ -71,7 +71,7 @@ export function Sidebar({
     },
   ];
 
-  if (userRole === "ADMIN") {
+  if (userRole === "admin") {
     quickActions.push({
       label: "Invite Member",
       icon: Users2,
@@ -141,21 +141,18 @@ export function Sidebar({
           )}
           <div className="space-y-1 mt-1">
             {employeeNav.map((item) => (
-              <Link
+              <NavLink
                 key={item.to}
                 to={item.to}
-                activeOptions={{ exact: item.exact }}
+                end={item.exact}
                 onClick={() => setIsMobileOpen(false)}
-                activeProps={{
-                  className:
-                    "bg-[var(--lagoon)] text-[var(--sea-ink)] shadow-lg is-active",
-                  style: {
-                    backgroundColor: "var(--lagoon)",
-                    color: "var(--sea-ink)",
-                  },
-                }}
                 title={isCollapsed ? item.label : ""}
-                className={`group flex items-center rounded-2xl px-4 py-3 text-sm font-semibold text-[var(--sea-ink-soft)] no-underline transition-all hover:bg-white/40 hover:text-[var(--sea-ink)] ${isCollapsed ? "lg:justify-center" : "justify-between"}`}
+                className={({ isActive }) =>
+                  `group flex items-center rounded-2xl px-4 py-3 text-sm font-semibold no-underline transition-all hover:bg-white/40 ${isActive
+                    ? "bg-[var(--lagoon)] text-[var(--palm-dark)] shadow-lg"
+                    : "text-[var(--sea-ink-soft)] hover:text-[var(--sea-ink)]"
+                  } ${isCollapsed ? "lg:justify-center" : "justify-between"}`
+                }
               >
                 <div className="flex items-center gap-3">
                   <item.icon size={18} className="opacity-80 shrink-0" />
@@ -164,10 +161,10 @@ export function Sidebar({
                 {!isCollapsed && (
                   <ChevronRight
                     size={14}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity [[.is-active]_&]:hidden"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity"
                   />
                 )}
-              </Link>
+              </NavLink>
             ))}
           </div>
         </div>
@@ -181,21 +178,18 @@ export function Sidebar({
             )}
             <div className="space-y-1 mt-1">
               {adminNav.map((item) => (
-                <Link
+                <NavLink
                   key={item.to}
                   to={item.to}
-                  activeOptions={{ exact: item.exact }}
+                  end={item.exact}
                   onClick={() => setIsMobileOpen(false)}
-                  activeProps={{
-                    className:
-                      "bg-[var(--palm)] text-[var(--bg-base)] shadow-lg is-active",
-                    style: {
-                      backgroundColor: "var(--palm)",
-                      color: "var(--bg-base)",
-                    },
-                  }}
                   title={isCollapsed ? item.label : ""}
-                  className={`group flex items-center rounded-2xl px-4 py-3 text-sm font-semibold text-[var(--sea-ink-soft)] no-underline transition-all hover:bg-white/40 hover:text-[var(--sea-ink)] ${isCollapsed ? "lg:justify-center" : "justify-between"}`}
+                  className={({ isActive }) =>
+                    `group flex items-center rounded-2xl px-4 py-3 text-sm font-semibold no-underline transition-all hover:bg-white/40 ${isActive
+                      ? "bg-[var(--palm)] text-[var(--sea-ink)] shadow-lg"
+                      : "text-[var(--sea-ink-soft)] hover:text-[var(--sea-ink)]"
+                    } ${isCollapsed ? "lg:justify-center" : "justify-between"}`
+                  }
                 >
                   <div className="flex items-center gap-3">
                     <item.icon size={18} className="opacity-80 shrink-0" />
@@ -204,10 +198,10 @@ export function Sidebar({
                   {!isCollapsed && (
                     <ChevronRight
                       size={14}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity [[.is-active]_&]:hidden"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity"
                     />
                   )}
-                </Link>
+                </NavLink>
               ))}
             </div>
           </div>
@@ -266,13 +260,13 @@ export function Sidebar({
           )}
         </button>
 
-        <Link
+        <NavLink
           to="/profile"
           onClick={() => setIsMobileOpen(false)}
-          activeProps={{
-            className: "ring-2 ring-[var(--lagoon)] bg-white/60 is-active",
-          }}
-          className={`flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white/40 p-2 transition hover:bg-white/60 ${isCollapsed ? "justify-center" : ""}`}
+          className={({ isActive }) =>
+            `flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white/40 p-2 transition hover:bg-white/60 ${isActive ? "ring-2 ring-[var(--lagoon)] bg-white/60" : ""
+            } ${isCollapsed ? "justify-center" : ""}`
+          }
         >
           <div className="h-9 w-9 rounded-full bg-[var(--sand)] flex items-center justify-center text-[var(--palm)] shrink-0">
             <UserCircle size={24} />
@@ -287,7 +281,7 @@ export function Sidebar({
               </p>
             </div>
           )}
-        </Link>
+        </NavLink>
       </div>
     </aside>
   );

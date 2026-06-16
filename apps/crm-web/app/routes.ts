@@ -15,12 +15,11 @@ export default [
     route("deals", "./routes/deals.tsx"),
 
     //admin
-    layout("./routes/layouts/adminLayout.tsx", [
-      route("admin", "./routes/admin.tsx"),
-      route("billing", "./routes/billing.tsx"),
-      route("pipeline", "./routes/pipeline.tsx"),
-      route("employees", "./routes/employees.tsx"),
-    ]),
+    route("admin", "./routes/admin.tsx"),
+    route("billing", "./routes/billing.tsx"),
+    route("pipeline", "./routes/pipeline.tsx"),
+    route("employees", "./routes/employees.tsx"),
+    route("call-analytics", "./routes/call-analytics.tsx"),
   ]),
 ] satisfies RouteConfig;
 

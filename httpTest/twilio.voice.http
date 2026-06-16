@@ -1,0 +1,38 @@
+### 
+
+@base = https://new-lights-sell.loca.lt
+
+
+### 
+
+# Get Twilio access token for browser SDK
+# Returns JWT token for Twilio.Device
+
+GET {{base}}/api/voice/token HTTP/1.1
+Content-Type: application/json
+
+
+### 
+
+# Twilio webhook handler
+# Twilio calls this when a browser client dials via Twilio.Device.connect()
+# Body: { To: "+20100..." }
+
+POST {{base}}/api/voice/webhook HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+To=%2B201023824321
+
+
+### 
+
+# Initiate server-side outbound call
+# Requires: to (phone number) and webhookUrl
+
+POST {{base}}/api/voice/call HTTP/1.1
+Content-Type: application/json
+
+{
+  "to": "+201023827007",
+  "webhookUrl": "https://new-lights-sell.loca.lt/api/voice/webhook"
+}

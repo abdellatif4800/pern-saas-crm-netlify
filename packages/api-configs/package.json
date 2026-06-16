@@ -3,23 +3,26 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    ".": "./index.ts"
+    ".": "./index.ts",
+    "./authClient": "./betterAuth/auth-client.ts"
   },
   "license": "MIT",
   "scripts": {
     "lint": "eslint \"**/*.ts\"",
-    "db-migrate": "prisma migrate",
+    "db-migrate-dev": "prisma migrate dev",
     "db-generate": "prisma generate",
     "betterauth-generate": "npx @better-auth/cli@latest generate --config ./betterAuth/auth.ts --output ./prisma/schema/users.prisma"
   },
   "dependencies": {
+    "@better-auth/infra": "^0.1.12",
     "@better-auth/prisma-adapter": "^1.5.4",
     "@prisma/adapter-neon": "^7.4.2",
     "@prisma/adapter-pg": "^7.5.0",
     "@prisma/client": "^7.4.2",
     "better-auth": "^1.5.4",
     "dotenv": "^17.3.1",
-    "pg": "^8.20.0"
+    "pg": "^8.20.0",
+    "twilio": "^5.13.1"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

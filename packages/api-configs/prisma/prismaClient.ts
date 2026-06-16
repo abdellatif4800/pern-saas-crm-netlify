@@ -10,12 +10,6 @@ export const prisma = new PrismaClient({
 });
 
 export type {
-  LeadUncheckedCreateInput,
-  LeadModel,
-  LeadCreateInput,
-  LeadUpdateInput,
-} from "./generated/prisma/models/Lead";
-export type {
   ContactUncheckedCreateInput,
   ContactModel,
   ContactCreateInput,

@@ -13,7 +13,9 @@
   },
   "dependencies": {
     "@repo/api-configs": "workspace:*",
-    "@repo/common": "workspace:*"
+    "@repo/common": "workspace:*",
+    "resend": "^6.9.4",
+    "twilio": "^5.13.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
